@@ -1,0 +1,19 @@
+{
+  "name": "cybersentinel-incident-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CyberSentinel Node.js incident management service (exposed via Graftcode Gateway)",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "@graft/npm-cybersentinel-incident-service": "^1.0.0",
+    "@graft/pypi-cybersentinel-threat-engine_c2x6x4": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

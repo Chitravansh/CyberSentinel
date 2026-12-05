@@ -1,0 +1,1 @@
+2026-12-05 12:07:12	Thread ID: 14968	Python Launcher: Exception code 012. Reinstall Hypertube package
