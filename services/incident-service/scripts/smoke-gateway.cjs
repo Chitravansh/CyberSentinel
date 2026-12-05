@@ -59,20 +59,24 @@ async function main() {
   input.suspiciousDomainRatio = 0;
   input.targetCriticality = "high";
   const created = await EventService.ingestEvent(input);
+  const risk = typeof created.get_riskScore === "function" ? created.get_riskScore() : created.riskScore;
+  const severity = typeof created.get_severity === "function" ? created.get_severity() : created.severity;
+  const incident = created.get_incident();
+  const incidentId = incident && typeof incident.get_id === "function" ? incident.get_id() : (incident?.id ?? "n/a");
+  const indicators = typeof created.get_indicators === "function" ? created.get_indicators() : (created.indicators ?? []);
   console.log(
     "[6] ingestEvent -> risk:",
-    created.get_riskScore(),
+    risk,
     "severity:",
-    created.get_severity(),
+    severity,
     "incident:",
-    created.get_incident()?.get_id?.(),
+    incidentId,
     "indicators:",
-    created.get_indicators?.()?.length ?? "n/a"
+    indicators.length ?? "n/a"
   );
 
-  const incidentId = created.get_incident().get_id();
-  const incident = await IncidentService.getIncident(incidentId);
-  console.log("[7] incident title:", incident.get_title(), "status:", incident.get_status());
+  const fetchedIncident = await IncidentService.getIncident(incidentId);
+  console.log("[7] incident title:", fetchedIncident.get_title(), "status:", fetchedIncident.get_status());
 
   const incidents = await IncidentService.getIncidents("all", "all");
   console.log("[8] incident list:", incidents.length, "first:", incidents[0]?.get_id?.());
